@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Street Football Showdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="sidebar player-one">
+      <div class="panel-head">
+        <p class="eyebrow" data-i18n="heroTag" data-side="left">Team Left</p>
+        <h1 data-i18n="heroTitle" data-side="left">Street Football Draft</h1>
+        <p class="intro" data-i18n="heroIntro" data-side="left">Pick 3 of 8 characters and build a stat-balanced team.</p>
+      </div>
+
+      <label class="picker">
+        <span data-i18n="languageLabel" data-side="left">Language</span>
+        <select id="leftLanguage">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="th">ไทย</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+      </label>
+
+      <section class="team-card">
+        <div class="section-head">
+          <span data-i18n="teamLabel" data-side="left">Team</span>
+          <strong id="leftTeamCount">0 / 3</strong>
+        </div>
+        <div id="leftRoster" class="roster"></div>
+      </section>
+
+      <div class="controls-card">
+        <div>
+          <span class="label" data-i18n="moveLabel" data-side="left">Move</span>
+          <strong>W A S D</strong>
+        </div>
+        <div>
+          <span class="label" data-i18n="passLabel" data-side="left">Pass</span>
+          <strong>F</strong>
+        </div>
+        <div>
+          <span class="label" data-i18n="shootLabel" data-side="left">Shoot</span>
+          <strong>G</strong>
+        </div>
+        <div>
+          <span class="label" data-i18n="slideLabel" data-side="left">Slide</span>
+          <strong>H</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-panel">
+      <header class="hud">
+        <div class="scorebox">
+          <span id="leftName">Team Left</span>
+          <strong id="leftScore">0</strong>
+          <small id="leftControl">Control: none</small>
+        </div>
+        <div class="statusbox">
+          <span id="statusLeft">Draft 3 players to start</span>
+          <span id="statusRight">Draft 3 players to start</span>
+          <strong id="timerText">90</strong>
+        </div>
+        <div class="scorebox right">
+          <span id="rightName">Team Right</span>
+          <strong id="rightScore">0</strong>
+          <small id="rightControl">Control: none</small>
+        </div>
+      </header>
+
+      <section class="draft-board">
+        <div class="section-head center">
+          <span data-i18n="draftPoolLabel" data-side="left">Character Pool</span>
+          <strong id="draftNotice">Pick any 3 characters for each side</strong>
+        </div>
+        <div id="characterPool" class="character-pool"></div>
+      </section>
+
+      <canvas id="gameCanvas" width="1080" height="640" aria-label="Football game canvas"></canvas>
+
+      <footer class="legend">
+        <p id="legendLeft">Control switches to the teammate who has the ball.</p>
+        <p id="legendRight">Loose balls can be stolen, intercepted, or won with a slide tackle.</p>
+      </footer>
+    </section>
+
+    <section class="sidebar player-two">
+      <div class="panel-head">
+        <p class="eyebrow" data-i18n="heroTag" data-side="right">Team Right</p>
+        <h2 class="side-title" data-i18n="heroTitle" data-side="right">Street Football Draft</h2>
+        <p class="intro" data-i18n="heroIntro" data-side="right">Build a 3-player squad and attack the left goal.</p>
+      </div>
+
+      <label class="picker">
+        <span data-i18n="languageLabel" data-side="right">Language</span>
+        <select id="rightLanguage">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="th">ไทย</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+      </label>
+
+      <section class="team-card">
+        <div class="section-head">
+          <span data-i18n="teamLabel" data-side="right">Team</span>
+          <strong id="rightTeamCount">0 / 3</strong>
+        </div>
+        <div id="rightRoster" class="roster"></div>
+      </section>
+
+      <div class="controls-card">
+        <div>
+          <span class="label" data-i18n="moveLabel" data-side="right">Move</span>
+          <strong>Arrow Keys</strong>
+        </div>
+        <div>
+          <span class="label" data-i18n="passLabel" data-side="right">Pass</span>
+          <strong>,</strong>
+        </div>
+        <div>
+          <span class="label" data-i18n="shootLabel" data-side="right">Shoot</span>
+          <strong>.</strong>
+        </div>
+        <div>
+          <span class="label" data-i18n="slideLabel" data-side="right">Slide</span>
+          <strong>/</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+:root {
+  --bg-top: #08111d;
+  --bg-bottom: #02060d;
+  --panel: rgba(8, 17, 31, 0.8);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #effcf6;
+  --muted: #8db6a7;
+  --accent: #ffd166;
+  --accent-2: #ff7b54;
+  --pitch: #2f9e52;
+  --pitch-dark: #216b3d;
+  --card: rgba(255, 255, 255, 0.05);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans SC", "Noto Sans Thai", "Noto Sans JP", "Noto Sans KR", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(255, 209, 102, 0.15), transparent 24%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+.shell {
+  width: min(1540px, calc(100% - 26px));
+  margin: 0 auto;
+  padding: 18px 0 26px;
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.sidebar,
+.game-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.sidebar {
+  padding: 20px;
+}
+
+.game-panel {
+  padding: 18px;
+}
+
+.player-one {
+  background:
+    linear-gradient(180deg, rgba(255, 209, 102, 0.09), transparent 35%),
+    var(--panel);
+}
+
+.player-two {
+  background:
+    linear-gradient(180deg, rgba(255, 123, 84, 0.1), transparent 35%),
+    var(--panel);
+}
+
+.eyebrow,
+h1,
+.side-title {
+  margin: 0;
+}
+
+.eyebrow,
+h1,
+.side-title {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+h1,
+.side-title {
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+}
+
+.side-title {
+  font-size: 2.4rem;
+}
+
+.intro {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 14px 0 18px;
+}
+
+.picker {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.picker span,
+.controls-card .label,
+.scorebox span,
+.statusbox span,
+.legend p,
+.section-head span,
+.stat-grid span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+}
+
+select option {
+  color: #111827;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-head strong {
+  font-size: 0.95rem;
+}
+
+.section-head.center {
+  margin-bottom: 14px;
+}
+
+.team-card,
+.draft-board,
+.controls-card {
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.team-card,
+.controls-card {
+  padding: 14px;
+}
+
+.draft-board {
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.roster,
+.character-pool {
+  display: grid;
+  gap: 10px;
+}
+
+.character-pool {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.character-card,
+.roster-card {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 12px;
+}
+
+.character-card header,
+.roster-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.character-card h3,
+.roster-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 0.72rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.stat-grid strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+.assign-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #04111d;
+  background: var(--accent);
+}
+
+button.alt {
+  background: var(--accent-2);
+  color: #fff6f2;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.roster-card small,
+.scorebox small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.controls-card {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.controls-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.1rem;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.scorebox,
+.statusbox {
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.scorebox strong,
+.statusbox strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 2rem;
+}
+
+.scorebox strong {
+  color: var(--accent);
+}
+
+.scorebox.right strong {
+  color: var(--accent-2);
+}
+
+.statusbox {
+  text-align: center;
+}
+
+.statusbox span {
+  display: block;
+  min-height: 20px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, var(--pitch), var(--pitch-dark));
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px 4px 4px;
+}
+
+.legend p {
+  margin: 0;
+}
+
+@media (max-width: 1320px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .character-pool {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 14px, 1540px);
+    padding-top: 14px;
+  }
+
+  .sidebar,
+  .game-panel {
+    border-radius: 22px;
+  }
+
+  .hud,
+  .legend,
+  .character-pool,
+  .assign-row,
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
